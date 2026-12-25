@@ -53,6 +53,13 @@ pub async fn run(
         .await?
         .ok_or_else(|| crate::ErrorKind::NoCredentialsError.as_error())?;
 
+    // Never block or fail a game start because of cosmetics.
+    let _ = tokio::time::timeout(
+        std::time::Duration::from_secs(8),
+        crate::api::aperion_cosmetics::apply(instance_id),
+    )
+    .await;
+
     run_credentials(instance_id, &default_account, quick_play_type).await
 }
 

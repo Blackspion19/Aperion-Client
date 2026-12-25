@@ -21,6 +21,11 @@ export default new createRouter({
 			component: () => import('@/pages/Skins.vue'),
 		},
 		{
+			path: '/cosmetics',
+			name: 'Cosmetics',
+			component: () => import('@/pages/Cosmetics.vue'),
+		},
+		{
 			path: '/screenshots',
 			name: 'Screenshots',
 			component: () => import('@/pages/Screenshots.vue'),

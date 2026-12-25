@@ -116,6 +116,11 @@ import {
 	watch,
 } from 'vue'
 
+import {
+	type AperionCosmetic,
+	attachAperionCosmetics,
+} from '../../composables/skin-rendering/aperion-cosmetics'
+
 import type {
 	SkinPreviewAnimationConfig,
 	SkinPreviewFitPadding,
@@ -138,6 +143,7 @@ const props = withDefaults(
 		textureSrc: string
 		earsTextureSrc?: string
 		capeSrc?: string
+		cosmetics?: AperionCosmetic[]
 		variant?: 'SLIM' | 'CLASSIC' | 'UNKNOWN'
 		nametag?: string
 		fit?: boolean
@@ -157,6 +163,7 @@ const props = withDefaults(
 		variant: 'CLASSIC',
 		earsTextureSrc: undefined,
 		capeSrc: undefined,
+		cosmetics: () => [],
 		initialRotation: 15.75,
 		nametag: undefined,
 		fit: undefined,
@@ -287,6 +294,17 @@ const {
 	initializeAnimations,
 	cleanupAnimationState,
 })
+
+let detachCosmetics = () => {}
+watch(
+	[scene, () => props.cosmetics],
+	([model, cosmetics]) => {
+		detachCosmetics()
+		detachCosmetics = model ? attachAperionCosmetics(model, cosmetics) : () => {}
+	},
+	{ immediate: true },
+)
+onUnmounted(() => detachCosmetics())
 
 function syncDamageFlashShaderMaterials() {
 	syncDamageFlashShader(scene.value, damageFlashIntensity.value)

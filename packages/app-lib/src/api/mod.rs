@@ -1,4 +1,5 @@
 //! API for interacting with Theseus
+pub mod aperion_cosmetics;
 pub mod aperion_ingame;
 pub mod cache;
 pub mod handler;

@@ -14,6 +14,11 @@ fn main() {
                     .commands(&[
                         "aperion_ingame_info",
                         "aperion_ingame_prefetch",
+                        "aperion_cosmetics_me",
+                        "aperion_cosmetics_equip",
+                        "aperion_cosmetics_redeem",
+                        "aperion_cosmetics_reset",
+                        "aperion_cosmetics_texture",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,

@@ -19,6 +19,7 @@ import {
 	RightArrowIcon,
 	SettingsIcon,
 	ShirtIcon,
+	SparklesIcon,
 } from '@aperion/assets'
 import {
 	Admonition,
@@ -1605,6 +1606,9 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 				to="/skins"
 			>
 				<ShirtIcon />
+			</NavButton>
+			<NavButton v-tooltip.right="'Cosmetics'" to="/cosmetics">
+				<SparklesIcon />
 			</NavButton>
 			<NavButton
 				v-if="globalSyncedOptionsQuery.data.value?.screenshots"

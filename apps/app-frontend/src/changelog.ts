@@ -12,6 +12,15 @@ export type ChangelogItem = {
 
 export const CHANGELOG: ChangelogItem[] = [
 	{
+		version: '1.2.0',
+		date: '2026-12-25',
+		body: `## New
+- Cosmetics tab with animated 3D previews on your skin
+- Redeem codes directly in the launcher
+- Choose cosmetics for all instances or per instance
+- Equipped cosmetics are shown in the skin preview`,
+	},
+	{
 		version: '1.1.17',
 		date: '2026-11-21',
 		body: `## New
