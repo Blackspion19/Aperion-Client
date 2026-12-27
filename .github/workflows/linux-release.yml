@@ -40,6 +40,15 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
+      # Der Build ruft Gradle auf (Java-Hilfsprogramme des Launchers); Gradle 9 braucht mindestens Java 17.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Von Windows aus hochgeladen fehlt das Ausfuehrrecht.
+      - run: chmod +x packages/app-lib/java/gradlew
+
       - name: .env anlegen
         env:
           APP_ENV: ${{ secrets.APP_ENV }}
