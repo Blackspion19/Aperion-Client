@@ -210,4 +210,13 @@ if (-not $NoRelease) {
 	}
 	Remove-Item $notesFile -Force -ErrorAction SilentlyContinue
 	Write-Host "Release ist online: https://github.com/$Repo/releases/tag/v$Version" -ForegroundColor Green
+
+	# Linux-Build auf GitHub starten. Er haengt AppImage/.deb an dieses Release und ergaenzt latest.json.
+	$code = Invoke-Native gh @("workflow", "run", "linux-release.yml", "--repo", $SourceRepo, "--ref", "main", "-f", "version=$Version") -AllowFail
+	if ($code -eq 0) {
+		Write-Host "Linux-Build gestartet: https://github.com/$SourceRepo/actions" -ForegroundColor Green
+	}
+	else {
+		Write-Host "Linux-Build nicht gestartet - bitte auf https://github.com/$SourceRepo/actions von Hand starten." -ForegroundColor Yellow
+	}
 }
