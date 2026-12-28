@@ -12,6 +12,15 @@ export type ChangelogItem = {
 
 export const CHANGELOG: ChangelogItem[] = [
 	{
+		version: '1.2.1',
+		date: '2026-12-28',
+		body: `## New
+- Set memory and Java options per instance
+
+## Fixed
+- Automatic updates for the Linux .deb package`,
+	},
+	{
 		version: '1.2.0',
 		date: '2026-12-25',
 		body: `## New

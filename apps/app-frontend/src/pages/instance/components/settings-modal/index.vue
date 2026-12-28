@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Labrinth } from '@aperion/api-client'
-import { ChevronRightIcon, InfoIcon, WrenchIcon } from '@aperion/assets'
+import { ChevronRightIcon, CoffeeIcon, InfoIcon, WrenchIcon } from '@aperion/assets'
 import {
 	Avatar,
 	commonMessages,
@@ -21,6 +21,7 @@ import type { GameInstance } from '@/helpers/types'
 
 import GeneralSettings from './general-settings.vue'
 import InstallationSettings from './installation-settings.vue'
+import JavaSettings from './java-settings.vue'
 import { provideInstanceSettings } from './instance-settings-context.ts'
 
 const { formatMessage } = useVIntl()
@@ -93,6 +94,14 @@ const tabs = computed<TabbedModalTab[]>(() => [
 		}),
 		icon: WrenchIcon,
 		content: InstallationSettings,
+	},
+	{
+		name: defineMessage({
+			id: 'instance.settings.tabs.java',
+			defaultMessage: 'Java and memory',
+		}),
+		icon: CoffeeIcon,
+		content: JavaSettings,
 	},
 ])
 
